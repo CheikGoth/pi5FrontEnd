@@ -25,6 +25,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'document',
+        loadChildren: () =>
+          import('./pages/document/document.routes').then(
+            (m) => m.DocumentRoutes
+          ),
+      },
+      {
         path: 'extra',
         loadChildren: () =>
           import('./pages/extra/extra.routes').then((m) => m.ExtraRoutes),

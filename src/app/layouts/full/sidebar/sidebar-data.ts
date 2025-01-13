@@ -10,6 +10,14 @@ export const navItems: NavItem[] = [
     route: '/dashboard',
   },
   {
+    navCap: 'Document',
+    divider: true
+  },
+  {
+    displayName: 'list',
+    route:'document/list'
+  },
+  {
     navCap: 'Ui Components',
     divider: true
   },
