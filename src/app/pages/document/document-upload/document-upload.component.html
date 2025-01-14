@@ -1,0 +1,27 @@
+<form [formGroup]="uploadForm" (ngSubmit)="onSubmit()">
+    <label for="category">Category</label>
+    <input
+      type="text"
+      id="category"
+      formControlName="category"
+      placeholder="Set category"
+    />
+    <div *ngIf="uploadForm.get('category')?.invalid && uploadForm.get('category')?.touched">
+      <small>Category is required.</small>
+    </div>
+  
+    <label for="file">File</label>
+    <input
+      type="file"
+      id="file"
+      (change)="onFileChange($event)"
+    />
+    <div *ngIf="!uploadForm.get('file')?.value && uploadForm.get('file')?.touched">
+      <small>File is required.</small>
+    </div>
+  
+    <button type="submit" class="primary" [disabled]="!uploadForm.valid">
+      Upload
+    </button>
+  </form>
+  

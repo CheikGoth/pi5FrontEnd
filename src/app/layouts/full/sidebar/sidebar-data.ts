@@ -18,6 +18,10 @@ export const navItems: NavItem[] = [
     route:'document/list'
   },
   {
+    displayName: 'upload',
+    route:'document/upload'
+  },
+  {
     navCap: 'Ui Components',
     divider: true
   },
