@@ -9,7 +9,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { DocumentService } from 'src/app/services/document.service';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
-
+import { CommonModule } from '@angular/common';
+import { Router, RouterModule } from '@angular/router';
 export interface Document {
   id: number;
   name: string;
@@ -30,17 +31,17 @@ export interface Document {
     MatIconModule,
     MatButtonModule,
     MatInputModule,
-    MatFormFieldModule,
+    MatFormFieldModule,CommonModule,RouterModule
   ],
 })
 export class DocumentListComponent implements OnInit {
-  displayedColumns: string[] = ['id', 'name', 'category', 'type', 'actions','uploadDate'];
+  displayedColumns: string[] = ['id', 'name', 'category', 'type','uploadDate','actions'];
   dataSource = new MatTableDataSource<Document>();
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
-  constructor(private documentService: DocumentService) {}
+  constructor(private documentService: DocumentService,private router:Router) {}
 
   ngOnInit(): void {
     this.documentService
@@ -92,12 +93,14 @@ export class DocumentListComponent implements OnInit {
   deleteDocument(id: number): void {
     this.documentService.deleteDocument(id).subscribe({
       next: (response) => {
-        console.log('Document supprimé avec succès :', response);
+        alert("Document supprimé avec succès :"+ response);
       },
+   
       error: (error) => {
-        console.error('Erreur lors de la suppression :', error);
+        alert("Erreur lors de la suppression :"+error);
       },
     });
+    this.router.navigate(['/document/list']);
   }
   
   
