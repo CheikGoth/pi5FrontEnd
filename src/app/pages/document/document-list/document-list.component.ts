@@ -80,9 +80,10 @@ export class DocumentListComponent implements OnInit {
   }
 
   downloadDocument(id: number): void {
-    console.log("download with id "+id);
-   this.documentService.downloadFile(id);
+   const downloadUrl = this.documentService.downloadFile(id);
+    window.open(downloadUrl, '_blank');
   }
+  
 
  
 

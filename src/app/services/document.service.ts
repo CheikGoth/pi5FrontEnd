@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { catchError, Observable, throwError } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
@@ -32,14 +32,19 @@ export class DocumentService {
   }
 
   // Download a file by ID
-  downloadFile(id: number): Observable<Blob> {
-    return this.http.get(`${this.baseUrl}/download/${id}`, {
-      responseType: 'blob', // Expecting binary data as a response
-    });
-  }
   
-  deleteDocument(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}`);
+downloadFile(id: number): string {
+  return `${this.baseUrl}/download/${id}`;
+}
+
+  
+  
+  deleteDocument(id: number): Observable<string> {
+    return this.http.delete<string>(`${this.baseUrl}/${id}`).pipe(
+      catchError((error) => {
+        return throwError(() => new Error('Erreur lors de la suppression'));
+      })
+    );
   }
   
 
