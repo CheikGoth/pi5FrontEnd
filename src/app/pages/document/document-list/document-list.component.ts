@@ -8,6 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { DocumentService } from 'src/app/services/document.service';
 import { map } from 'rxjs/operators';
+import { Observable } from 'rxjs';
 
 export interface Document {
   id: number;
@@ -33,7 +34,7 @@ export interface Document {
   ],
 })
 export class DocumentListComponent implements OnInit {
-  displayedColumns: string[] = ['id', 'name', 'category', 'type', 'actions'];
+  displayedColumns: string[] = ['id', 'name', 'category', 'type', 'actions','uploadDate'];
   dataSource = new MatTableDataSource<Document>();
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -79,15 +80,24 @@ export class DocumentListComponent implements OnInit {
   }
 
   downloadDocument(id: number): void {
+    console.log("download with id "+id);
    this.documentService.downloadFile(id);
   }
 
  
 
-  deleteDocument(id: number): void {
-    this.documentService.deleteDocument(id);
-  }
   
+  
+  deleteDocument(id: number): void {
+    this.documentService.deleteDocument(id).subscribe({
+      next: (response) => {
+        console.log('Document supprimé avec succès :', response);
+      },
+      error: (error) => {
+        console.error('Erreur lors de la suppression :', error);
+      },
+    });
+  }
   
   
   
