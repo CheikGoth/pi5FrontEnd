@@ -79,14 +79,17 @@ export class DocumentListComponent implements OnInit {
   }
 
   downloadDocument(id: number): void {
-    console.log('View document:', id);
+   this.documentService.downloadFile(id);
   }
 
-  editDocument(id: number): void {
-    console.log('Edit document:', id);
-  }
+ 
 
   deleteDocument(id: number): void {
-    console.log('Delete document:', id);
+    this.documentService.deleteDocument(id);
   }
+  
+  
+  
+  
+  
 }

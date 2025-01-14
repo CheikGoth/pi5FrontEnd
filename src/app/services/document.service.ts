@@ -34,7 +34,13 @@ export class DocumentService {
   // Download a file by ID
   downloadFile(id: number): Observable<Blob> {
     return this.http.get(`${this.baseUrl}/download/${id}`, {
-      responseType: 'blob',
+      responseType: 'blob', // Expecting binary data as a response
     });
   }
-} 
+  
+  deleteDocument(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/${id}`);
+  }
+  
+
+}
