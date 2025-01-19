@@ -90,7 +90,7 @@ export class DocumentListComponent implements OnInit {
 
   
   
-  deleteDocument(id: number): void {
+ deleteDocument(id: number){
     this.documentService.deleteDocument(id).subscribe({
       next: (response) => {
         alert("Document supprimé avec succès :"+ response);
