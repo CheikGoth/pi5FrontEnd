@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
 import { catchError, Observable, throwError } from 'rxjs';
 @Injectable({
   providedIn: 'root'
@@ -39,13 +40,14 @@ downloadFile(id: number): string {
 
   
   
-  deleteDocument(id: number): Observable<string> {
-    return this.http.delete<string>(`${this.baseUrl}/${id}`).pipe(
-      catchError((error) => {
-        return throwError(() => new Error('Erreur lors de la suppression'));
-      })
-    );
-  }
-  
+deleteDocument(id: number): Observable<string> {
+  return this.http.delete(`${this.baseUrl}/${id}`, { responseType: 'text' }).pipe(
+    catchError((error: HttpErrorResponse) => {
+      console.error("Backend returned an error:", error);
+      return throwError(() => new Error("Erreur lors de la suppression"));
+    })
+  );
+}
+
 
 }

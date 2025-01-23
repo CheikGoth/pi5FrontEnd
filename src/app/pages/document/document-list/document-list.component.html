@@ -3,10 +3,8 @@
   <div class="filter-container">
     <mat-form-field class="filter-input" appearance="outline">
       <mat-label>Search</mat-label>
-      <input matInput placeholder="Filter by name" #filterInput />
-      <button mat-icon-button matSuffix (click)="applyFilter(filterInput.value)">
-        <mat-icon>search</mat-icon>
-      </button>
+      <input matInput placeholder="Filter by name" #filterInput     (keyup)="applyFilter(filterInput.value)" />
+
     </mat-form-field>
   </div>
   <div class="table-wrapper">

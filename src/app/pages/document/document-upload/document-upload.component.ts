@@ -1,3 +1,4 @@
+import Swal from 'sweetalert2';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule , Validators} from '@angular/forms';
@@ -35,16 +36,34 @@ export class DocumentUploadComponent {
   onSubmit(): void {
     const file = this.uploadForm.value.file;
     const category = this.uploadForm.value.category;
-
+  
     if (file && category) {
       this.documentService.uploadFile(file, category).subscribe({
-        next: (response) => alert('File uploaded successfully:'+ response),
-      
-        error: (err) => alert('Upload failed:'+err)
+        next: (response) => {
+          Swal.fire({
+            title: 'Success!',
+            text: 'File uploaded successfully: ' + response,
+            icon: 'success',
+            confirmButtonText: 'OK'
+          });
+        },
+        error: (err) => {
+          Swal.fire({
+            title: 'Upload Failed!',
+            text: 'Error: ' + err,
+            icon: 'error',
+            confirmButtonText: 'OK'
+          });
+        }
       });
- 
     } else {
-      alert('Both file and category are required');
+      Swal.fire({
+        title: 'Error!',
+        text: 'Both file and category are required',
+        icon: 'warning',
+        confirmButtonText: 'OK'
+      });
     }
   }
+  
 }

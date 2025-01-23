@@ -1,3 +1,4 @@
+import Swal from 'sweetalert2';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort, MatSortModule } from '@angular/material/sort';
@@ -44,6 +45,11 @@ export class DocumentListComponent implements OnInit {
   constructor(private documentService: DocumentService,private router:Router) {}
 
   ngOnInit(): void {
+    this.loadDocuments();
+  }
+
+  // Method to fetch and load documents
+  loadDocuments(): void {
     this.documentService
       .getAllDocuments()
       .pipe(
@@ -58,7 +64,7 @@ export class DocumentListComponent implements OnInit {
         )
       )
       .subscribe(
-        (data: Document[]) => {
+        (data: any[]) => {
           this.dataSource.data = data;
         },
         (error) => {
@@ -66,7 +72,6 @@ export class DocumentListComponent implements OnInit {
         }
       );
   }
-
   ngAfterViewInit(): void {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
@@ -89,19 +94,51 @@ export class DocumentListComponent implements OnInit {
  
 
   
-  
- deleteDocument(id: number){
-    this.documentService.deleteDocument(id).subscribe({
-      next: (response) => {
-        alert("Document supprimé avec succès :"+ response);
-      },
-   
-      error: (error) => {
-        alert("Erreur lors de la suppression :"+error);
-      },
+  deleteDocument(id: number): void {
+    // Show confirmation dialog
+    Swal.fire({
+      title: 'Are you sure?',
+      text: 'You won\'t be able to revert this!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!',
+      cancelButtonText: 'No, cancel!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Proceed with deletion if confirmed
+        this.documentService.deleteDocument(id).subscribe({
+          next: (response) => {
+            console.log("Delete success:", response); // Debugging
+            
+            // Use SweetAlert for success notification
+            Swal.fire({
+              title: 'Deleted!',
+              text: 'Document supprimé avec succès.',
+              icon: 'success',
+              confirmButtonText: 'OK'
+            }).then(() => {
+              this.loadDocuments(); // Reload documents after deletion
+              this.router.navigate(['/document/list']); // Navigate after successful deletion
+            });
+          },
+          error: (error: Error) => {
+            console.error("Error during deletion:", error); // Debugging
+            
+            // Use SweetAlert for error notification
+            Swal.fire({
+              title: 'Error!',
+              text: 'Erreur lors de la suppression : ' + error.message,
+              icon: 'error',
+              confirmButtonText: 'OK'
+            });
+          }
+        });
+      }
     });
-    this.router.navigate(['/document/list']);
   }
+
   
   
   
