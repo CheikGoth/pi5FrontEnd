@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "allowedCommonJsDependencies": ["apexcharts", "bezier-easing", "moment"],
+   "allowedCommonJsDependencies": ["apexcharts", "bezier-easing", "moment", "sweetalert2"],
             "outputPath": "dist/Matdash",
             "index": "src/index.html",
             "main": "src/main.ts",
@@ -31,7 +31,8 @@
              "node_modules/bootstrap/dist/css/bootstrap.min.css"
             ],
             "scripts": [
-           "node_modules/bootstrap/dist/js/bootstrap.min.js"
+           "node_modules/bootstrap/dist/js/bootstrap.min.js",
+           "node_modules/apexcharts/dist/apexcharts.min.js"
             ]
           },
           "configurations": {
