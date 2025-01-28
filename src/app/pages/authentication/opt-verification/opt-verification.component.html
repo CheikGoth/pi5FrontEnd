@@ -1,0 +1,19 @@
+<div class="example-container">
+    <mat-form-field hintLabel="Max 6 characters">
+      <mat-label>Enter OTP</mat-label>
+      <input
+        matInput
+        #input
+        maxlength="6"
+        placeholder="Ex. 123456"
+        (input)="onInput($event)"
+        type="number"
+      />
+      <mat-hint align="end">{{ value().length }}/6</mat-hint>
+    </mat-form-field>
+  </div>
+  
+
+  <p>
+    our email {{a}}
+  </p>
